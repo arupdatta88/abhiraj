@@ -1080,6 +1080,175 @@
       background: linear-gradient(180deg, #3ec6ff, #0077e6);
     }
 
+
+    /* =========================================
+       9B. BIRTHDAY POP-UP BANNER MODAL
+       ========================================= */
+    .birthday-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 217, 46, 0.32) 0%, rgba(14, 122, 232, 0.62) 48%, rgba(5, 38, 84, 0.84) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .birthday-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .bday-confetti-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bday-confetti {
+      position: absolute;
+      top: -24px;
+      border-radius: 4px;
+      opacity: 0.95;
+      animation: confettiFall var(--fall-dur, 4.2s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(var(--sway, 40px)) rotate(720deg);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes bdayFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+
+    .birthday-dialog {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 36px;
+      padding: 36px 24px 30px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(175deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 248, 255, 0.93) 55%, rgba(255, 245, 204, 0.95) 100%);
+      border: 4px solid #ffffff;
+      box-shadow:
+        0 30px 70px rgba(0, 42, 102, 0.48),
+        0 0 42px rgba(255, 217, 46, 0.55),
+        inset 0 6px 14px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 18px rgba(0, 140, 255, 0.14);
+      transform: scale(0.55) translateY(36px) rotate(-2deg);
+      opacity: 0;
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.32s ease;
+      overflow: visible;
+    }
+
+    .birthday-dialog .lb-close {
+      top: -12px;
+      right: -12px;
+      z-index: 10;
+    }
+
+    .birthday-modal.open .birthday-dialog {
+      transform: scale(1) translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+
+    .birthday-dialog::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 52px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .bday-emoji-row {
+      font-size: clamp(2.6rem, 8vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bdayFloat 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 8px 12px rgba(0, 74, 153, 0.18));
+    }
+
+    .bday-number-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffe75a 0%, #ff9900 100%);
+      color: #5c2b00;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 3px solid #fffbe0;
+      box-shadow: 0 10px 22px rgba(255, 136, 0, 0.36), inset 0 2px 5px rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .bday-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 8vw, 3.35rem);
+      line-height: 1.08;
+      color: #0077e6;
+      text-shadow:
+        0 3px 0 #ffffff,
+        0 6px 14px rgba(0, 88, 201, 0.22);
+      margin-bottom: 10px;
+    }
+
+    .bday-title .bday-name {
+      color: #ff6e0d;
+      display: block;
+      text-shadow:
+        0 3px 0 #fff5cc,
+        0 6px 14px rgba(235, 78, 0, 0.24);
+    }
+
+    .bday-message {
+      font-size: clamp(0.98rem, 3vw, 1.12rem);
+      font-weight: 800;
+      color: #0b4682;
+      max-width: 420px;
+      margin: 0 auto 22px;
+      line-height: 1.45;
+    }
+
+    .bday-action-btn {
+      padding: 12px 30px;
+      font-size: 1.08rem;
+      background: linear-gradient(180deg, #7cf54c 0%, #24b300 100%);
+      color: #ffffff;
+      text-shadow: 0 2px 2px rgba(0, 75, 0, 0.25);
+    }
+
     /* =========================================
        10. FOOTER
        ========================================= */
@@ -1334,6 +1503,26 @@
     </div>
   </div>
 
+  <!-- Birthday Celebration Pop-Up Banner -->
+  <div class="birthday-modal" id="birthdayModal" role="dialog" aria-modal="true" aria-labelledby="bdayTitle">
+    <div class="bday-confetti-layer" id="bdayConfetti" aria-hidden="true"></div>
+    <div class="birthday-dialog">
+      <button type="button" class="gel-btn lb-close" id="bdayClose" aria-label="Close birthday banner">&times;</button>
+      <div class="bday-emoji-row" aria-hidden="true">🎈🎂🎉</div>
+      <div>
+        <span class="bday-number-pill" id="bdayNumberPill">1st Birthday!</span>
+      </div>
+      <h2 class="bday-title" id="bdayTitle">
+        Happy Birthday
+        <span class="bday-name">Abhiraj!</span>
+      </h2>
+      <p class="bday-message" id="bdayMessage">
+        Wishing our brightest little star the happiest birthday filled with giggles, cake &amp; endless love!
+      </p>
+      <button type="button" class="gel-btn bday-action-btn" id="bdayEnterBtn">Hurray! Enter His Universe ✨</button>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <span class="footer-pill">&copy; <span id="copyrightYear">2026</span> &bull; Made with infinite love for Abhiraj by Dad <span class="heart-beat">❤️</span><span class="heart-beat" style="animation-delay:0.35s;">❤️</span></span>
@@ -1573,12 +1762,27 @@
       document.getElementById("totalDays").textContent = totalDays.toLocaleString();
 
       // Days until next birthday
-      let nextBday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
-      if (nextBday <= now) {
-        nextBday = new Date(now.getFullYear() + 1, birthDate.getMonth(), birthDate.getDate());
+      const isBirthdayToday =
+        now.getMonth() === birthDate.getMonth() &&
+        now.getDate() === birthDate.getDate() &&
+        now.getFullYear() > birthDate.getFullYear();
+
+      const nextBdayEl = document.getElementById("nextBdayDays");
+      const nextBdayPill = nextBdayEl.closest(".mini-stat-pill");
+      if (isBirthdayToday) {
+        const bdayNum = now.getFullYear() - birthDate.getFullYear();
+        const suffix = (bdayNum % 100 >= 11 && bdayNum % 100 <= 13) ? "th" : (["th", "st", "nd", "rd"][bdayNum % 10] || "th");
+        if (nextBdayPill) {
+          nextBdayPill.textContent = `🎂 It's Abhiraj's ${bdayNum}${suffix} Birthday Today! 🎉`;
+        }
+      } else {
+        let nextBday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+        if (nextBday <= now) {
+          nextBday = new Date(now.getFullYear() + 1, birthDate.getMonth(), birthDate.getDate());
+        }
+        const daysUntilBday = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+        nextBdayEl.textContent = daysUntilBday.toLocaleString();
       }
-      const daysUntilBday = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
-      document.getElementById("nextBdayDays").textContent = daysUntilBday.toLocaleString();
     }
 
     updateAgeCounter();
@@ -1690,6 +1894,91 @@
     });
 
     renderGallery();
+
+    /* =========================================================
+       5. BIRTHDAY POP-UP BANNER (SHOWS ON MARCH 5 EVERY YEAR)
+       ========================================================= */
+    function getOrdinal(n) {
+      const mod100 = n % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+      switch (n % 10) {
+        case 1: return `${n}st`;
+        case 2: return `${n}nd`;
+        case 3: return `${n}rd`;
+        default: return `${n}th`;
+      }
+    }
+
+    function spawnBirthdayConfetti() {
+      const container = document.getElementById("bdayConfetti");
+      if (!container || container.childElementCount > 0) return;
+      const colors = ["#ffd92e", "#ff5fa2", "#3ec6ff", "#5ce63a", "#ff7a18", "#a778ff", "#ffffff"];
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement("span");
+        piece.className = "bday-confetti";
+        const size = 7 + Math.random() * 9;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${Math.random() > 0.4 ? size * 1.45 : size}px`;
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "3px";
+        piece.style.setProperty("--fall-dur", `${3.2 + Math.random() * 3.4}s`);
+        piece.style.setProperty("--fall-delay", `${-Math.random() * 4.5}s`);
+        piece.style.setProperty("--sway", `${(Math.random() * 2 - 1) * 70}px`);
+        container.appendChild(piece);
+      }
+    }
+
+    function checkAndShowBirthdayBanner() {
+      const modal = document.getElementById("birthdayModal");
+      if (!modal) return;
+
+      const now = new Date();
+      const params = new URLSearchParams(window.location.search);
+      const previewAge = parseInt(params.get("testBirthday"), 10);
+
+      let birthdayNumber = null;
+      if (!Number.isNaN(previewAge) && previewAge >= 1) {
+        // Optional preview mode: add ?testBirthday=1 to the URL to test anytime
+        birthdayNumber = previewAge;
+      } else if (
+        now.getMonth() === birthDate.getMonth() &&
+        now.getDate() === birthDate.getDate() &&
+        now.getFullYear() > birthDate.getFullYear()
+      ) {
+        birthdayNumber = now.getFullYear() - birthDate.getFullYear();
+      }
+
+      if (!birthdayNumber) return;
+
+      const ordinal = getOrdinal(birthdayNumber);
+      document.getElementById("bdayNumberPill").textContent = `🌟 ${ordinal} Birthday! 🌟`;
+      document.getElementById("bdayMessage").textContent =
+        `Today we celebrate Abhiraj's ${ordinal} Birthday! Wishing our brightest little star giggles, cake & endless love!`;
+
+      spawnBirthdayConfetti();
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      const closeBanner = () => {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      document.getElementById("bdayClose").addEventListener("click", closeBanner);
+      document.getElementById("bdayEnterBtn").addEventListener("click", closeBanner);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeBanner();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          closeBanner();
+        }
+      });
+    }
+
+    checkAndShowBirthdayBanner();
+
   </script>
 </body>
 </html>
