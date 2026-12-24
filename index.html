@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhiraj's Little Universe</title>
+  <!-- Google Fonts: Fredoka (bubbly 3D headings) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================= */
+    :root {
+      --sky-top: #1fb6ff;
+      --sky-mid: #6de0ff;
+      --sky-bottom: #e8fcff;
+      --blue-deep: #0058c9;
+      --blue-bright: #00a2ff;
+      --yellow-sun: #ffd92e;
+      --orange-pop: #ff7a18;
+      --lime-pop: #5ce63a;
+      --mint-glow: #29f0b4;
+      --pink-candy: #ff5fa2;
+      --purple-space: #8c52ff;
+      --white-glass: rgba(255, 255, 255, 0.58);
+      --white-glass-strong: rgba(255, 255, 255, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.92);
+      --shadow-soft: 0 18px 40px -12px rgba(0, 74, 153, 0.25);
+      --shadow-gel: 0 10px 20px rgba(0, 88, 201, 0.22), inset 0 3px 6px rgba(255, 255, 255, 0.85), inset 0 -5px 10px rgba(0, 0, 0, 0.14);
+      --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: #0e3866;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 32%),
+        radial-gradient(circle at 88% 12%, rgba(255, 232, 117, 0.55) 0%, rgba(255, 232, 117, 0) 30%),
+        radial-gradient(circle at 75% 75%, rgba(92, 230, 58, 0.22) 0%, rgba(92, 230, 58, 0) 38%),
+        linear-gradient(175deg, #0ea5ff 0%, #52d5ff 36%, #9ef0ff 72%, #e6fbff 100%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =========================================
+       2. FLOATING FRUTIGER AERO BACKGROUND
+       ========================================= */
+    .bg-universe {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Glossy Floating Bubbles */
+    .bg-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 38%, rgba(145, 230, 255, 0.14) 70%, rgba(255, 255, 255, 0.65) 100%);
+      box-shadow:
+        inset 0 6px 14px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 18px rgba(0, 140, 255, 0.18),
+        0 10px 26px rgba(0, 119, 204, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      animation: driftBubble var(--dur, 18s) ease-in-out infinite alternate;
+    }
+
+    .bg-bubble::after {
+      content: '';
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 28%;
+      height: 16%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      transform: rotate(-30deg);
+      filter: blur(0.6px);
+    }
+
+    .b1 { width: 120px; height: 120px; top: 8%; left: -24px; --dur: 14s; }
+    .b2 { width: 72px; height: 72px; top: 24%; right: 6%; --dur: 11s; }
+    .b3 { width: 150px; height: 150px; bottom: 14%; left: 4%; --dur: 17s; }
+    .b4 { width: 92px; height: 92px; bottom: 26%; right: -14px; --dur: 13s; }
+    .b5 { width: 48px; height: 48px; top: 56%; left: 16%; --dur: 9s; }
+    .b6 { width: 64px; height: 64px; top: 44%; right: 20%; --dur: 15s; }
+
+    /* Drifting decorative SVGs (stars, planets, rockets) */
+    .bg-sticker {
+      position: absolute;
+      filter: drop-shadow(0 8px 14px rgba(0, 74, 153, 0.18));
+      animation: floatSticker var(--dur, 8s) ease-in-out infinite;
+    }
+
+    .s-planet-1 { top: 14%; right: 12%; width: 78px; --dur: 9s; }
+    .s-planet-2 { bottom: 18%; left: 10%; width: 66px; --dur: 11s; }
+    .s-rocket-bg { top: 40%; left: 3%; width: 64px; --dur: 7.5s; }
+    .s-star-1 { top: 20%; left: 14%; width: 34px; --dur: 5.5s; }
+    .s-star-2 { top: 64%; right: 10%; width: 40px; --dur: 6.8s; }
+    .s-star-3 { bottom: 8%; right: 22%; width: 30px; --dur: 5s; }
+
+    /* Fluffy Glossy Clouds */
+    .bg-cloud {
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(226, 249, 255, 0.45) 100%);
+      filter: drop-shadow(0 12px 24px rgba(0, 110, 210, 0.12));
+      animation: driftCloud var(--dur, 38s) linear infinite;
+      opacity: 0.78;
+    }
+
+    .bg-cloud::before,
+    .bg-cloud::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .c1 { width: 150px; height: 48px; top: 12%; left: -180px; --dur: 42s; }
+    .c1::before { width: 66px; height: 66px; top: -28px; left: 24px; }
+    .c1::after { width: 52px; height: 52px; top: -18px; right: 26px; }
+
+    .c2 { width: 190px; height: 56px; top: 52%; left: -220px; --dur: 54s; animation-delay: -18s; }
+    .c2::before { width: 82px; height: 82px; top: -36px; left: 32px; }
+    .c2::after { width: 64px; height: 64px; top: -22px; right: 34px; }
+
+    /* Shooting Star */
+    .shooting-star {
+      position: absolute;
+      top: 14%;
+      right: -120px;
+      width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95), #ffe866);
+      box-shadow: 0 0 14px rgba(255, 240, 140, 0.95);
+      transform: rotate(-22deg);
+      opacity: 0;
+      animation: shootStar 9s ease-in-out infinite;
+    }
+
+    .shooting-star::after {
+      content: '✦';
+      position: absolute;
+      right: -6px;
+      top: -10px;
+      font-size: 16px;
+      color: #fffbe0;
+      text-shadow: 0 0 10px #ffd92e;
+    }
+
+    .ss2 {
+      top: 34%;
+      animation-delay: 4.5s;
+      animation-duration: 11s;
+    }
+
+    /* Twinkling mini sparkles */
+    .twinkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 232, 95, 0.8);
+      animation: twinkleStar var(--dur, 3.2s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Subtle rolling glossy hills at bottom */
+    .bg-wave {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      opacity: 0.72;
+    }
+
+    /* =========================================
+       3. KEYFRAME ANIMATIONS
+       ========================================= */
+    @keyframes driftBubble {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, -28px) scale(1.06); }
+    }
+
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+
+    @keyframes bobBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes rocketHover {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+
+    @keyframes tickPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 420px)); }
+    }
+
+    @keyframes shootStar {
+      0% { transform: translate(0, 0) rotate(-22deg); opacity: 0; }
+      6% { opacity: 1; }
+      22% { transform: translate(-120vw, 42vh) rotate(-22deg); opacity: 0; }
+      100% { transform: translate(-120vw, 42vh) rotate(-22deg); opacity: 0; }
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.35; }
+      50% { transform: scale(1.25) rotate(22deg); opacity: 1; }
+    }
+
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      35%, 100% { transform: translateX(220%) skewX(-22deg); }
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.16); }
+    }
+
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    }
+
+    /* Tap/click sparkle burst particle */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 16px;
+      line-height: 1;
+      animation: burstOut 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 232, 95, 0.9));
+    }
+
+    /* Soft reveal animation for sections */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* =========================================
+       4. FLOATING PARENTS BADGE (TOP CORNER)
+       ========================================= */
+    .parents-badge {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(215, 246, 255, 0.78) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid #ffffff;
+      box-shadow:
+        0 12px 26px rgba(0, 72, 150, 0.22),
+        inset 0 2px 5px #ffffff,
+        inset 0 -3px 8px rgba(0, 140, 255, 0.16);
+      max-width: calc(100vw - 24px);
+      animation: bobBadge 4.2s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+    }
+
+    .parents-badge:hover,
+    .parents-badge:active {
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    .parents-badge::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 16px;
+      right: 16px;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .parents-avatar-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(135deg, #ffd92e, #ff7a18, #00a2ff, #5ce63a);
+      box-shadow: 0 6px 16px rgba(0, 88, 201, 0.34), 0 0 12px rgba(255, 217, 46, 0.45);
+    }
+
+    .parents-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #ffffff;
+      background: #e8f8ff;
+      display: block;
+    }
+
+    .parents-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      padding-right: 4px;
+    }
+
+    .parents-names {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #094082;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .parents-badge {
+        top: 18px;
+        left: 22px;
+        padding: 10px 26px 10px 10px;
+        gap: 16px;
+      }
+      .parents-avatar-wrap {
+        width: 104px;
+        height: 104px;
+        padding: 4px;
+      }
+      .parents-names {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* =========================================
+       5. MAIN LAYOUT CONTAINER
+       ========================================= */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px 64px;
+    }
+
+    /* =========================================
+       6. HERO SECTION (Generous Top Padding!)
+       ========================================= */
+    .hero {
+      padding-top: 128px; /* Prevents overlap with larger floating parents badge on mobile */
+      padding-bottom: 34px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding-top: 156px;
+        padding-bottom: 46px;
+      }
+    }
+
+    .hero-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffe75a 0%, #ffb700 100%);
+      color: #5e3100;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid #fff7c2;
+      box-shadow: 0 8px 18px rgba(255, 136, 0, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+    }
+
+    /* 3D Glossy Welcome Banner */
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.35rem, 8.5vw, 4.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 #0077e6,
+        0 6px 0 #0058c9,
+        0 10px 0 #003e96,
+        0 18px 28px rgba(0, 56, 130, 0.38);
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+      padding: 0 8px;
+    }
+
+    .hero-title .accent-word {
+      color: #ffe84d;
+      text-shadow:
+        0 3px 0 #ff8c00,
+        0 6px 0 #e05a00,
+        0 10px 0 #b83d00,
+        0 18px 28px rgba(180, 65, 0, 0.35);
+    }
+
+    .hero-subtitle {
+      max-width: 560px;
+      font-size: clamp(0.98rem, 2.8vw, 1.18rem);
+      font-weight: 800;
+      color: #0b4682;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 88, 201, 0.12);
+      margin-bottom: 34px;
+    }
+
+    /* Futuristic Toy Porthole / Glossy Bubble Frame */
+    .porthole-stage {
+      position: relative;
+      width: min(82vw, 310px);
+      height: min(82vw, 310px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .porthole-stage {
+        width: 340px;
+        height: 340px;
+      }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 255, 255, 0.82);
+      animation: spinOrbit 20s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-item {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: counterSpin 20s linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(0, 74, 153, 0.28));
+    }
+
+    .orbit-item.oi-top { top: -22px; left: 50%; margin-left: -22px; }
+    .orbit-item.oi-bottom { bottom: -22px; left: 50%; margin-left: -22px; }
+    .orbit-item.oi-left { left: -22px; top: 50%; margin-top: -22px; }
+    .orbit-item.oi-right { right: -22px; top: 50%; margin-top: -22px; }
+
+    .porthole-outer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 14px;
+      background: linear-gradient(145deg, #ffffff 0%, #6ee2ff 28%, #00a2ff 55%, #5ce63a 82%, #ffd92e 100%);
+      box-shadow:
+        0 24px 48px rgba(0, 72, 160, 0.3),
+        inset 0 6px 12px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 16px rgba(0, 68, 150, 0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .porthole-outer:hover {
+      transform: scale(1.04);
+    }
+
+    .porthole-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid #ffffff;
+      background: #dff6ff;
+      box-shadow: inset 0 8px 20px rgba(0, 65, 140, 0.25);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Glossy curved glass reflection over Abhiraj's photo */
+    .porthole-gloss {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 32% 18%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 26%, rgba(255, 255, 255, 0) 52%);
+      pointer-events: none;
+    }
+
+    /* =========================================
+       7. LIVE AGE COUNTER ("AGE UP" TRACKER)
+       ========================================= */
+    .section-card {
+      position: relative;
+      border-radius: 34px;
+      padding: 28px 18px 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(226, 249, 255, 0.62) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 22px 46px rgba(0, 74, 153, 0.2),
+        inset 0 4px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 14px rgba(0, 140, 255, 0.12);
+      margin-bottom: 42px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .section-card {
+        padding: 36px 32px;
+      }
+    }
+
+    /* Glossy top sheen bar */
+    .section-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 50px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    /* Gentle traveling glossy shimmer across cards */
+    .section-card::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 38%;
+      height: 140%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: translateX(-140%) skewX(-22deg);
+      animation: sheenSweep 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .tracker-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tracker-rocket {
+      width: 64px;
+      height: 64px;
+      animation: rocketHover 3s ease-in-out infinite;
+      filter: drop-shadow(0 10px 14px rgba(0, 88, 201, 0.24));
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 5vw, 2.5rem);
+      color: #054994;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 8px 16px rgba(0, 88, 201, 0.16);
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #165ea8;
+    }
+
+    /* Responsive grid: 3x2 on mobile, single row (6 cols) on desktop */
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .age-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .age-pill {
+      position: relative;
+      border-radius: 24px;
+      padding: 16px 8px 14px;
+      text-align: center;
+      color: #ffffff;
+      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow-gel);
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .age-pill:hover,
+    .age-pill:active {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .age-pill::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 10%;
+      right: 10%;
+      height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    /* Candy-like vibrant colors for each unit */
+    .pill-years  { background: linear-gradient(180deg, #3ec6ff 0%, #0077e6 100%); }
+    .pill-months { background: linear-gradient(180deg, #7cf54c 0%, #24b300 100%); }
+    .pill-days   { background: linear-gradient(180deg, #ffe047 0%, #f59c00 100%); }
+    .pill-hours  { background: linear-gradient(180deg, #ff9933 0%, #eb4e00 100%); }
+    .pill-mins   { background: linear-gradient(180deg, #ff7bb8 0%, #e0217b 100%); }
+    .pill-secs   { background: linear-gradient(180deg, #a778ff 0%, #6828e8 100%); }
+
+    .age-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.05;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+      position: relative;
+      z-index: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .age-value.pop {
+      animation: tickPop 0.3s ease;
+    }
+
+    .age-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+      opacity: 0.96;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .odometer-footer {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #ffffff;
+      color: #09458a;
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: 0 6px 14px rgba(0, 88, 201, 0.12);
+    }
+
+    /* =========================================
+       8. PHOTO GALLERY ("MOMENTS IN HIS ORBIT")
+       ========================================= */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* Balanced layout specifically for 10 photos — zero empty slots!
+       - Small phones: 2 columns x 5 rows
+       - Tablets (768px+): 3-col bento? No, 5 cols x 2 rows is super crisp!
+         Wait: on medium tablets, 2 cols x 5 rows or a featured 2x2 hero slot keeps it huge.
+         Using a 4-col bento on tablet/desktop where photos 1 & 10 span 2 cols gives:
+         Row 1: [1 (wide)] [2] [3]
+         Row 2: [4] [5] [6] [7]
+         Row 3: [8] [9] [10 (wide)]
+         = 10 photos, 100% full 4x3 grid! */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .gallery-grid .photo-card:nth-child(1),
+      .gallery-grid .photo-card:nth-child(10) {
+        grid-column: span 2;
+      }
+
+      .gallery-grid .photo-card:nth-child(1) .photo-frame,
+      .gallery-grid .photo-card:nth-child(10) .photo-frame {
+        aspect-ratio: 8 / 4;
+      }
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 9px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(212, 245, 255, 0.78) 100%);
+      border: 2px solid #ffffff;
+      box-shadow:
+        0 14px 28px rgba(0, 74, 153, 0.18),
+        inset 0 2px 6px #ffffff;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .photo-card:hover,
+    .photo-card:active {
+      transform: translateY(-6px) scale(1.03) rotate(-0.8deg);
+      box-shadow: 0 20px 36px rgba(0, 74, 153, 0.28);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4;
+      border-radius: 19px;
+      overflow: hidden;
+      background: #dcf5ff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.07);
+    }
+
+    /* Subtle shine overlay */
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0) 56%);
+      pointer-events: none;
+    }
+
+    .photo-meta {
+      padding: 10px 6px 4px;
+      text-align: center;
+    }
+
+    .photo-caption {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #084387;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .photo-date {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #ff6e0d;
+    }
+
+    /* =========================================
+       9. TOUCH-FRIENDLY LIGHTBOX MODAL
+       ========================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at 50% 45%, rgba(18, 130, 235, 0.55) 0%, rgba(5, 42, 88, 0.82) 100%);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease,
+        backdrop-filter 0.35s ease,
+        -webkit-backdrop-filter 0.35s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 30px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(212, 245, 255, 0.92));
+      border: 3px solid #ffffff;
+      box-shadow:
+        0 28px 64px rgba(0, 42, 102, 0.45),
+        0 0 32px rgba(98, 224, 255, 0.38),
+        inset 0 4px 10px #ffffff;
+      transform: scale(0.55) translateY(34px) rotate(-2deg);
+      opacity: 0;
+      transition:
+        transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.28s ease;
+    }
+
+    .lightbox.open .lightbox-dialog {
+      transform: scale(1) translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      width: 100%;
+      max-height: 62vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #dff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 4px 14px rgba(0, 74, 153, 0.16);
+    }
+
+    /* Glossy traveling sheen on zoomed photo */
+    .lightbox-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 70%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .lightbox.open .lightbox-img-wrap::after {
+      animation: lbSheen 1.1s ease-out 0.18s forwards;
+    }
+
+    @keyframes lbSheen {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    @keyframes lbPhotoPop {
+      0% { opacity: 0; transform: scale(0.86) rotate(-1deg); }
+      65% { opacity: 1; transform: scale(1.03) rotate(0.4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-img.zoom-pop {
+      animation: lbPhotoPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 30px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(220, 247, 255, 0.92));
+      border: 3px solid #ffffff;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+      transform: scale(0.9);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lightbox.open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 62vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #dff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-info {
+      text-align: center;
+      padding: 14px 10px 6px;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #054994;
+    }
+
+    .lightbox-date {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ff6e0d;
+      margin-top: 2px;
+    }
+
+    .gel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      box-shadow: var(--shadow-gel);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gel-btn:hover,
+    .gel-btn:active {
+      transform: scale(1.1);
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+      background: linear-gradient(180deg, #ff7096, #e61c5d);
+    }
+
+    .lb-nav-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .lb-nav-btn {
+      padding: 8px 20px;
+      font-size: 0.95rem;
+      background: linear-gradient(180deg, #3ec6ff, #0077e6);
+    }
+
+    /* =========================================
+       10. FOOTER
+       ========================================= */
+    .footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      font-weight: 800;
+      color: #0b4a8c;
+      font-size: 0.92rem;
+    }
+
+    .footer-pill {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 18px rgba(0, 88, 201, 0.12);
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartFloat 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glossy Frutiger Aero Background -->
+  <div class="bg-universe" aria-hidden="true">
+    <div class="bg-bubble b1"></div>
+    <div class="bg-bubble b2"></div>
+    <div class="bg-bubble b3"></div>
+    <div class="bg-bubble b4"></div>
+    <div class="bg-bubble b5"></div>
+    <div class="bg-bubble b6"></div>
+
+    <!-- Drifting fluffy clouds -->
+    <div class="bg-cloud c1"></div>
+    <div class="bg-cloud c2"></div>
+
+    <!-- Shooting stars -->
+    <div class="shooting-star"></div>
+    <div class="shooting-star ss2"></div>
+
+    <!-- Twinkling sparkles -->
+    <span class="twinkle" style="top:16%; left:26%; --dur:3.1s; --delay:0.2s;">✦</span>
+    <span class="twinkle" style="top:28%; right:16%; --dur:2.6s; --delay:0.8s;">✧</span>
+    <span class="twinkle" style="top:48%; left:8%; --dur:3.8s; --delay:1.1s;">✦</span>
+    <span class="twinkle" style="top:62%; right:24%; --dur:2.9s; --delay:0.4s;">✧</span>
+    <span class="twinkle" style="top:76%; left:18%; --dur:3.4s; --delay:1.5s;">✦</span>
+    <span class="twinkle" style="top:84%; right:12%; --dur:2.7s; --delay:0.6s;">✧</span>
+
+    <!-- Cute Bouncy Planet 1 -->
+    <svg class="bg-sticker s-planet-1" viewBox="0 0 120 120" fill="none">
+      <defs>
+        <radialGradient id="pl1" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#fff07a"/>
+          <stop offset="55%" stop-color="#ff9926"/>
+          <stop offset="100%" stop-color="#e85100"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="34" fill="url(#pl1)" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="60" cy="62" rx="52" ry="14" stroke="#75f0ff" stroke-width="7" stroke-linecap="round" transform="rotate(-18 60 62)"/>
+      <ellipse cx="48" cy="44" rx="11" ry="6" fill="rgba(255,255,255,0.65)" transform="rotate(-25 48 44)"/>
+    </svg>
+
+    <!-- Cute Bouncy Planet 2 -->
+    <svg class="bg-sticker s-planet-2" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <radialGradient id="pl2" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#b4ff69"/>
+          <stop offset="60%" stop-color="#3cd92e"/>
+          <stop offset="100%" stop-color="#0b8c32"/>
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="32" fill="url(#pl2)" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="38" cy="36" rx="10" ry="5" fill="rgba(255,255,255,0.68)" transform="rotate(-25 38 36)"/>
+    </svg>
+
+    <!-- Floating Stars -->
+    <svg class="bg-sticker s-star-1" viewBox="0 0 64 64">
+      <path d="M32 4l8.3 16.8L59 23.5 45.5 36.6l3.2 18.6L32 46.4 15.3 55.2l3.2-18.6L5 23.5l18.7-2.7z" fill="#ffe135" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <svg class="bg-sticker s-star-2" viewBox="0 0 64 64">
+      <path d="M32 4l8.3 16.8L59 23.5 45.5 36.6l3.2 18.6L32 46.4 15.3 55.2l3.2-18.6L5 23.5l18.7-2.7z" fill="#ff7cb8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <svg class="bg-sticker s-star-3" viewBox="0 0 64 64">
+      <path d="M32 4l8.3 16.8L59 23.5 45.5 36.6l3.2 18.6L32 46.4 15.3 55.2l3.2-18.6L5 23.5l18.7-2.7z" fill="#63f5b2" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- Subtle glossy green-aqua hill wave at bottom -->
+    <svg class="bg-wave" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path d="M0,70 C240,145 480,10 720,85 C960,155 1200,25 1440,95 L1440,160 L0,160 Z" fill="rgba(92, 230, 58, 0.35)"/>
+      <path d="M0,105 C300,30 580,150 920,90 C1180,45 1320,120 1440,100 L1440,160 L0,160 Z" fill="rgba(255, 255, 255, 0.55)"/>
+    </svg>
+  </div>
+
+  <!-- 1. Floating Parents Badge (Top-Left Corner) -->
+  <a href="#top" class="parents-badge" title="Abhiraj's Proud Parents">
+    <div class="parents-avatar-wrap">
+      <img id="parentsPhoto" class="parents-avatar" alt="Mom and Dad together" />
+    </div>
+    <div class="parents-info">
+      <span id="parentsNames" class="parents-names">Mom &amp; Dad</span>
+    </div>
+  </a>
+
+  <!-- Main Page Content -->
+  <main id="top" class="page-wrapper">
+
+    <!-- 2. Hero Section & Welcome Title -->
+    <header class="hero">
+      <div class="hero-pill-tag">
+        <span>🚀</span>
+        <span>Born March 5, 2026</span>
+        <span>⭐</span>
+      </div>
+
+      <h1 class="hero-title">
+        Abhiraj's <span class="accent-word">Little</span> Universe
+      </h1>
+
+      <p class="hero-subtitle">
+        Our brightest star, happiest giggle &amp; most precious gift ✨
+      </p>
+
+      <!-- Glossy Porthole Frame with Orbiting Stars & Rocket -->
+      <div class="porthole-stage">
+        <div class="orbit-ring" aria-hidden="true">
+          <div class="orbit-item oi-top">
+            <svg viewBox="0 0 64 64" width="42" height="42">
+              <path d="M32 6l7.5 15.2L56 23.6 44 35.3l2.8 16.5L32 44 17.2 51.8 20 35.3 8 23.6l16.5-2.4z" fill="#ffe135" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="orbit-item oi-right">
+            <svg viewBox="0 0 64 64" width="44" height="44">
+              <path d="M32 6c10 10 13 22 13 33H19C19 28 22 16 32 6z" fill="#ff7a18" stroke="#fff" stroke-width="3"/>
+              <circle cx="32" cy="27" r="6" fill="#63e5ff" stroke="#fff" stroke-width="2.5"/>
+              <path d="M19 32l-9 9h9v-9zm26 0l9 9h-9v-9z" fill="#ffe135" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M25 39l7 15 7-15z" fill="#ffeb59"/>
+            </svg>
+          </div>
+          <div class="orbit-item oi-bottom">
+            <svg viewBox="0 0 64 64" width="38" height="38">
+              <circle cx="32" cy="32" r="18" fill="#5ce63a" stroke="#fff" stroke-width="3.5"/>
+              <ellipse cx="26" cy="25" rx="6" ry="3" fill="rgba(255,255,255,0.7)" transform="rotate(-25 26 25)"/>
+            </svg>
+          </div>
+          <div class="orbit-item oi-left">
+            <svg viewBox="0 0 64 64" width="38" height="38">
+              <path d="M32 10l6.5 13.2L53 25.3 42.5 35.5l2.5 14.5L32 43.2 19 50l2.5-14.5L11 25.3l14.5-2.1z" fill="#ff66a8" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="porthole-outer">
+          <div class="porthole-inner">
+            <img id="heroPhoto" class="hero-photo" alt="Baby Abhiraj" />
+            <div class="porthole-gloss"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Live Age Counter ("Age Up" Rocket Tracker) -->
+    <section class="section-card reveal-on-scroll" aria-label="Abhiraj Live Age Tracker">
+      <div class="tracker-header">
+        <svg class="tracker-rocket" viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="rkBody" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#dff6ff"/>
+              <stop offset="100%" stop-color="#7fd6ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 6C55 20 58 37 58 51H22C22 37 25 20 40 6Z" fill="url(#rkBody)" stroke="#0077e6" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M40 6C47 13 51 20 53 27H27C29 20 33 13 40 6Z" fill="#ff6a00" stroke="#0077e6" stroke-width="2.5"/>
+          <circle cx="40" cy="39" r="9" fill="#ffe135" stroke="#0077e6" stroke-width="3"/>
+          <circle cx="37" cy="36" r="2.8" fill="#ffffff"/>
+          <path d="M22 40L10 53H22V40Z" fill="#5ce63a" stroke="#0077e6" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M58 40L70 53H58V40Z" fill="#5ce63a" stroke="#0077e6" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M31 51L40 73L49 51H31Z" fill="#ffb700"/>
+          <path d="M35 51L40 65L45 51H35Z" fill="#fff07a"/>
+        </svg>
+
+        <h2 class="section-title">"Age Up" Rocket Tracker</h2>
+        <p class="section-subtitle">Counting every adorable second</p>
+      </div>
+
+      <div class="age-grid" id="ageGrid">
+        <div class="age-pill pill-years">
+          <div class="age-value" id="ageYears">0</div>
+          <div class="age-label">Years</div>
+        </div>
+        <div class="age-pill pill-months">
+          <div class="age-value" id="ageMonths">0</div>
+          <div class="age-label">Months</div>
+        </div>
+        <div class="age-pill pill-days">
+          <div class="age-value" id="ageDays">0</div>
+          <div class="age-label">Days</div>
+        </div>
+        <div class="age-pill pill-hours">
+          <div class="age-value" id="ageHours">00</div>
+          <div class="age-label">Hours</div>
+        </div>
+        <div class="age-pill pill-mins">
+          <div class="age-value" id="ageMins">00</div>
+          <div class="age-label">Minutes</div>
+        </div>
+        <div class="age-pill pill-secs">
+          <div class="age-value" id="ageSecs">00</div>
+          <div class="age-label">Seconds</div>
+        </div>
+      </div>
+
+      <div class="odometer-footer">
+        <span class="mini-stat-pill">🌍 Total Days on Earth: <strong id="totalDays">0</strong></span>
+        <span class="mini-stat-pill">🎂 Next Birthday In: <strong id="nextBdayDays">0</strong> days</span>
+      </div>
+    </section>
+
+    <!-- 4. Photo Gallery ("Moments in His Orbit") -->
+    <section class="section-card reveal-on-scroll" aria-label="Photo Gallery">
+      <div class="gallery-header">
+        <h2 class="section-title">Moments in His Orbit</h2>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated dynamically with 10 images -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Touch-Friendly Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-dialog">
+      <button type="button" class="gel-btn lb-close" id="lbClose" aria-label="Close photo">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" class="lightbox-img" alt="Expanded memory" />
+      </div>
+      <div class="lightbox-info">
+        <div class="lb-nav-row">
+          <button type="button" class="gel-btn lb-nav-btn" id="lbPrev">← Prev</button>
+          <button type="button" class="gel-btn lb-nav-btn" id="lbNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span class="footer-pill">&copy; <span id="copyrightYear">2026</span> &bull; Made with infinite love for Abhiraj by Dad <span class="heart-beat">❤️</span><span class="heart-beat" style="animation-delay:0.35s;">❤️</span></span>
+  </footer>
+
+  <!-- =========================================================
+       EASY STATIC CONFIG & APP LOGIC
+       ========================================================= -->
+  <script>
+    /**
+     * Quick helper that builds a cute inline SVG data-URI placeholder
+     * so this file works 100% offline with zero broken images.
+     */
+    function makePlaceholderSVG(title, subtitle, color1, color2, emoji) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${color1}"/>
+              <stop offset="100%" stop-color="${color2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#g)"/>
+          <circle cx="110" cy="110" r="85" fill="rgba(255,255,255,0.22)"/>
+          <circle cx="510" cy="490" r="115" fill="rgba(255,255,255,0.18)"/>
+          <circle cx="480" cy="120" r="40" fill="rgba(255,255,255,0.28)"/>
+          <text x="300" y="285" font-size="110" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+          <text x="300" y="405" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="38" fill="#ffffff" text-anchor="middle">${title}</text>
+          <text x="300" y="452" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="24" fill="rgba(255,255,255,0.9)" text-anchor="middle">${subtitle}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    /**
+     * Google Photos Helper:
+     * Accepts direct public Google Photos image URLs (lh3.googleusercontent.com/...),
+     * local paths (./photos/1.jpg), or standard URLs.
+     * - Automatically appends sizing (=w1200) to bare Google Photos image URLs
+     *   so they load fast and crisp in the gallery & lightbox.
+     */
+    function normalizePhotoUrl(url, size = 1200) {
+      if (!url || typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (trimmed.startsWith("data:") || trimmed.startsWith("./") || trimmed.startsWith("/")) {
+        return trimmed;
+      }
+      // If it's a direct public Google Photos CDN URL (lh3.googleusercontent.com)
+      if (/^https:\/\/lh\d+\.googleusercontent\.com\//i.test(trimmed)) {
+        // Strip existing size suffix if present, then apply crisp sizing
+        const base = trimmed.replace(/=[whs]\d+[^/?#]*$/i, "").replace(/=d$/i, "");
+        return `${base}=w${size}`;
+      }
+      return trimmed;
+    }
+
+    /**
+     * Detects if someone pasted a temporary private Google Photos link
+     * (photos.fife.usercontent.google.com?authuser=0) which expires and
+     * only works when logged into the owner's Google account.
+     */
+    function isPrivateGoogleFifeUrl(url) {
+      return /^https:\/\/photos\.fife\.usercontent\.google\.com\//i.test((url || "").trim());
+    }
+
+    /**
+     * Detects if someone accidentally pasted a Google Photos *album/share page*
+     * link (photos.app.goo.gl or photos.google.com/share) instead of the direct
+     * image address (lh3.googleusercontent.com).
+     */
+    function isGooglePhotosSharePage(url) {
+      return /^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com\/(share|photo))\//i.test((url || "").trim());
+    }
+
+    /**
+     * =========================================================
+     * 1. CONFIG — EDIT YOUR NAMES & PHOTO URLS HERE!
+     * =========================================================
+     * How to get a direct Google Photos image URL (no server needed):
+     *  1. Open the photo in Google Photos (web browser).
+     *  2. Right-click the photo -> "Copy image address".
+     *  3. Paste that "https://lh3.googleusercontent.com/..." URL below!
+     *
+     * (Also supports local repo paths like "./photos/abhiraj-1.jpg"
+     *  or any regular direct image URL.)
+     */
+    const CONFIG = {
+      birthDate: "2026-03-05T00:00:00", // Abhiraj's birth date (local time)
+      parentsLabel: "Mom & Dad",
+      parentsPhoto: "./photos/parents.jpeg",
+      heroPhoto: "./photos/hero.jpg",
+      gallery: [
+        "./photos/1.jpeg",
+        "./photos/2.jpg",
+        "./photos/3.jpg",
+        "./photos/4.jpg",
+        "./photos/5.jpg",
+        "./photos/6.jpg",
+        "./photos/7.jpg",
+        "./photos/8.jpg",
+        "./photos/9.jpg",
+        "./photos/10.jpg"
+      ]
+    };
+
+    // Load saved gallery URLs from browser storage if the user added any
+    const STORAGE_KEY = "abhiraj_gallery_urls_v1";
+    let galleryUrls = [...CONFIG.gallery];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(saved) && saved.length > 0) {
+        galleryUrls = saved;
+      }
+    } catch (err) {
+      // Ignore storage errors in restricted iframes
+    }
+
+    /* =========================================================
+       2. APPLY CONFIG TO HERO & PARENTS BADGE
+       ========================================================= */
+    function setSafeImage(imgEl, rawUrl, fallbackTitle, fallbackSub) {
+      const fallback = makePlaceholderSVG(fallbackTitle, fallbackSub, "#00a2ff", "#5ce63a", "📷");
+      if (isGooglePhotosSharePage(rawUrl)) {
+        console.warn(
+          "Google Photos share link detected:",
+          rawUrl,
+          "-> Right-click the photo in Google Photos and choose 'Copy image address' (lh3.googleusercontent.com)."
+        );
+        imgEl.src = makePlaceholderSVG("Use Direct URL", "Copy image address from Google Photos", "#ff7a18", "#ff4da6", "🔗");
+        return;
+      }
+      if (isPrivateGoogleFifeUrl(rawUrl)) {
+        console.warn(
+          "Private Google Photos link detected (photos.fife.usercontent.google.com):",
+          rawUrl,
+          "-> These links expire and block other visitors. For GitHub Pages, upload photos to a ./photos/ folder in your repo or use a public link (e.g., Imgur / Postimages / public Google Photos album link)."
+        );
+        imgEl.referrerPolicy = "strict-origin-when-cross-origin";
+      } else {
+        imgEl.referrerPolicy = "no-referrer";
+      }
+
+      // Auto-try common local extensions (.jpeg, .jpg, .png, .JPG, .JPEG, .webp)
+      const normalized = normalizePhotoUrl(rawUrl, 900);
+      const isLocal = /^(\.\/|\/)/.test(normalized);
+      const extCandidates = [".jpeg", ".jpg", ".png", ".JPG", ".JPEG", ".webp"];
+      let tryIndex = 0;
+
+      const basePath = isLocal ? normalized.replace(/\.[a-zA-Z0-9]+$/, "") : null;
+      const originalExt = isLocal && normalized.match(/\.[a-zA-Z0-9]+$/)
+        ? normalized.match(/\.[a-zA-Z0-9]+$/)[0]
+        : null;
+      const queue = isLocal && basePath
+        ? extCandidates.filter((e) => e !== originalExt).map((e) => basePath + e)
+        : [];
+
+      imgEl.onerror = () => {
+        if (tryIndex < queue.length) {
+          imgEl.src = queue[tryIndex++];
+          return;
+        }
+        imgEl.onerror = null;
+        imgEl.src = fallback;
+      };
+      imgEl.src = normalized;
+    }
+
+    document.getElementById("parentsNames").textContent = CONFIG.parentsLabel;
+    setSafeImage(document.getElementById("parentsPhoto"), CONFIG.parentsPhoto, "Mom & Dad", "Together Forever");
+    setSafeImage(document.getElementById("heroPhoto"), CONFIG.heroPhoto, "Baby Abhiraj", "Our Little Astronaut");
+
+    /* =========================================================
+       3. LIVE AGE COUNTER ("AGE UP" ROCKET TRACKER)
+       ========================================================= */
+    const birthDate = new Date(CONFIG.birthDate);
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function updateAgeCounter() {
+      const now = new Date();
+      let diffMs = now - birthDate;
+
+      // Guard in case device clock is set before March 5, 2026
+      if (diffMs < 0) diffMs = 0;
+
+      // Exact calendar Years, Months, Days, Hours, Minutes, Seconds
+      let years = now.getFullYear() - birthDate.getFullYear();
+      let months = now.getMonth() - birthDate.getMonth();
+      let days = now.getDate() - birthDate.getDate();
+      let hours = now.getHours() - birthDate.getHours();
+      let minutes = now.getMinutes() - birthDate.getMinutes();
+      let seconds = now.getSeconds() - birthDate.getSeconds();
+
+      if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours--;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days--;
+      }
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+      if (years < 0) {
+        years = months = days = hours = minutes = seconds = 0;
+      }
+
+      document.getElementById("ageYears").textContent = years;
+      document.getElementById("ageMonths").textContent = months;
+      document.getElementById("ageDays").textContent = days;
+      document.getElementById("ageHours").textContent = pad2(hours);
+      document.getElementById("ageMins").textContent = pad2(minutes);
+
+      const secsEl = document.getElementById("ageSecs");
+      const newSecStr = pad2(seconds);
+      if (secsEl.textContent !== newSecStr) {
+        secsEl.textContent = newSecStr;
+        secsEl.classList.remove("pop");
+        void secsEl.offsetWidth; // trigger reflow
+        secsEl.classList.add("pop");
+      }
+
+      // Total days on Earth
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      document.getElementById("totalDays").textContent = totalDays.toLocaleString();
+
+      // Days until next birthday
+      let nextBday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+      if (nextBday <= now) {
+        nextBday = new Date(now.getFullYear() + 1, birthDate.getMonth(), birthDate.getDate());
+      }
+      const daysUntilBday = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+      document.getElementById("nextBdayDays").textContent = daysUntilBday.toLocaleString();
+    }
+
+    updateAgeCounter();
+    setInterval(updateAgeCounter, 1000);
+
+    /* =========================================================
+       4. PHOTO GALLERY & LIGHTBOX (10 IMAGES, NO CAPTIONS)
+       ========================================================= */
+    const galleryGrid = document.getElementById("galleryGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    let currentIndex = 0;
+
+    function renderGallery() {
+      galleryGrid.innerHTML = "";
+      CONFIG.gallery.forEach((rawUrl, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "photo-card";
+        card.setAttribute("aria-label", `Open photo ${index + 1}`);
+        card.innerHTML = `
+          <div class="photo-frame">
+            <img alt="Abhiraj photo ${index + 1}" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+        `;
+        const imgEl = card.querySelector("img");
+        setSafeImage(imgEl, rawUrl, `Photo ${index + 1}`, "Add photo to ./photos/");
+        card.addEventListener("click", () => openLightbox(index));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const rawUrl = CONFIG.gallery[currentIndex];
+      lbImg.classList.remove("zoom-pop");
+      setSafeImage(lbImg, rawUrl, `Photo ${currentIndex + 1}`, "Add photo to ./photos/");
+      lbImg.alt = `Abhiraj photo ${currentIndex + 1}`;
+      void lbImg.offsetWidth; // trigger reflow for smooth bouncy pop
+      lbImg.classList.add("zoom-pop");
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function showOffset(offset) {
+      const len = CONFIG.gallery.length;
+      currentIndex = (currentIndex + offset + len) % len;
+      openLightbox(currentIndex);
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => showOffset(-1));
+    document.getElementById("lbNext").addEventListener("click", () => showOffset(1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showOffset(-1);
+      if (e.key === "ArrowRight") showOffset(1);
+    });
+
+    // Automatically keep the copyright year up to date
+    const copyrightYearEl = document.getElementById("copyrightYear");
+    if (copyrightYearEl) {
+      copyrightYearEl.textContent = new Date().getFullYear();
+    }
+
+    // Smooth scroll-reveal for main glass cards
+    const revealEls = document.querySelectorAll(".reveal-on-scroll");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    }
+
+    // Playful sparkle burst on tap/click anywhere on the page
+    const sparkleSymbols = ["✨", "⭐", "💙", "💛", "🌟"];
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".lightbox")) return;
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement("span");
+        sp.className = "tap-sparkle";
+        sp.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5 - 0.25);
+        const dist = 28 + Math.random() * 38;
+        sp.style.left = `${e.clientX}px`;
+        sp.style.top = `${e.clientY}px`;
+        sp.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty("--ty", `${Math.sin(angle) * dist - 12}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 760);
+      }
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
