@@ -71,25 +71,28 @@ h2{font-size:clamp(2.3rem,6vw,3.7rem)}
 .born{font-size:1.1rem;text-align:right}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);margin-top:26px}
 h1{font-size:clamp(3.4rem,8vw,6.3rem);line-height:.98}
-.tag{font-size:clamp(1.15rem,2vw,1.4rem);margin-top:22px;max-width:27ch;color:#dbe8f6}
+.intro{container-type:inline-size}
+.tag{font-size:min(1.4rem,3.65cqw);margin-top:22px;white-space:nowrap;color:#dbe8f6}
 .moon{position:relative;width:min(100%,520px);aspect-ratio:1;margin-inline:auto}
 .moon::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgba(253,240,200,.34) 62%,rgba(253,240,200,.1) 82%,transparent)}
 .moon>svg{position:absolute;inset:0;width:100%;overflow:visible}
 .sleepy{animation:sway 7s ease-in-out infinite;transform-origin:62px 412px}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 
-/* orrery */
+/* days-on-earth badge beside the countdown */
 .track{padding:64px 0 70px}
-.track-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.track-grid{text-align:center}
+.board{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:34px;padding:clamp(18px,3vw,34px);border-radius:36px;background:rgba(253,240,200,.07);box-shadow:inset 0 0 0 1px rgba(253,240,200,.18)}
+.count{container-type:inline-size}
 .sub{font-size:1.2rem;margin-top:10px;color:#dbe8f6}
 #orrery{width:100%;overflow:visible}
 #orrery .orb{fill:none;stroke:#8fb4d8;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:1 8;stroke-linecap:round}
 #orrery .arm{transition:transform .9s cubic-bezier(.4,0,.3,1)}
 #orrery text{font-family:var(--display);font-weight:700;text-anchor:middle;fill:var(--ink)}
-.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 14px;margin-top:34px}
+.ages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5cqw}
 .ages div{display:flex;flex-direction:column-reverse}
-.ages dd{font:700 clamp(3rem,6vw,4.4rem)/1 var(--display);color:var(--c)}
-.ages dt{font-size:1.05rem;color:#dbe8f6}
+.ages dd{font:700 min(5rem,9cqw)/1 var(--display);color:var(--c)}
+.ages dt{font-size:clamp(.7rem,2.8cqw,1.15rem);color:#dbe8f6}
 .next{margin-top:32px;font-size:1.2rem}
 .next strong{font:700 1.6rem/1 var(--display);color:var(--coral);margin-left:4px}
 
@@ -115,10 +118,11 @@ footer svg{width:100%;height:auto;min-height:220px}
 footer p{background:#1f5c56;color:#fff7e0;padding:6px 20px 44px;margin-top:-4px;position:relative}
 
 @media (max-width:760px){
-  .hero-grid,.track-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.board{grid-template-columns:minmax(0,1fr)}
+  .board{padding:20px 8px;border-radius:26px}
+  #orrery{width:min(70%,230px);margin-inline:auto}
   .hero-grid{gap:30px}.hero-grid .moon{order:-1;width:82%}
   .parents img{width:66px;height:66px}.parents{font-size:1.15rem}.born{font-size:1rem;max-width:9ch;line-height:1.25}
-  .tag{max-width:none}
   .track{padding-top:30px}
   #sky{gap:14px}#sky .col{gap:32px}
   #sky .col:nth-child(2){margin-top:34px}
@@ -136,7 +140,7 @@ footer p{background:#1f5c56;color:#fff7e0;padding:6px 20px 44px;margin-top:-4px;
       <p class="born">Born March 5, 2026</p>
     </div>
     <div class="hero-grid">
-      <div>
+      <div class="intro">
         <h1>Abhiraj's Little Universe</h1>
         <p class="tag">Forever loved, our whole heart &amp; brightest little star</p>
       </div>
@@ -162,20 +166,24 @@ footer p{background:#1f5c56;color:#fff7e0;padding:6px 20px 44px;margin-top:-4px;
 <main>
   <section class="track" aria-labelledby="t1">
     <div class="wrap track-grid">
-      <svg id="orrery" viewBox="0 0 640 640" aria-hidden="true"></svg>
       <div>
         <h2 id="t1">"Age Up" Rocket Tracker</h2>
         <p class="sub">Counting every adorable second</p>
-        <dl class="ages">
-          <div style="--c:#fdf0c8"><dt>Years</dt><dd data-age="years">0</dd></div>
-          <div style="--c:#ffc49b"><dt>Months</dt><dd data-age="months">0</dd></div>
-          <div style="--c:#a5e0d0"><dt>Days</dt><dd data-age="days">0</dd></div>
-          <div style="--c:#9fd0f2"><dt>Hours</dt><dd data-age="hours">00</dd></div>
-          <div style="--c:#f6b3c4"><dt>Minutes</dt><dd data-age="minutes">00</dd></div>
-          <div style="--c:#ff9d84"><dt>Seconds</dt><dd data-age="seconds">00</dd></div>
-        </dl>
-        <p class="next">Next birthday in <strong data-age="next">0</strong></p>
-        <p class="sr">Total days on Earth: <span data-age="total">0</span></p>
+      </div>
+      <div class="board">
+        <svg id="orrery" viewBox="0 0 300 300" aria-hidden="true"></svg>
+        <div class="count">
+          <dl class="ages">
+            <div style="--c:#fdf0c8"><dt>Years</dt><dd data-age="years">0</dd></div>
+            <div style="--c:#ffc49b"><dt>Months</dt><dd data-age="months">0</dd></div>
+            <div style="--c:#a5e0d0"><dt>Days</dt><dd data-age="days">0</dd></div>
+            <div style="--c:#9fd0f2"><dt>Hours</dt><dd data-age="hours">00</dd></div>
+            <div style="--c:#f6b3c4"><dt>Minutes</dt><dd data-age="minutes">00</dd></div>
+            <div style="--c:#ff9d84"><dt>Seconds</dt><dd data-age="seconds">00</dd></div>
+          </dl>
+          <p class="next">Next birthday in <strong data-age="next">0</strong></p>
+          <p class="sr">Total days on Earth: <span data-age="total">0</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -354,17 +362,17 @@ function stars() {
   }
 }
 
-/* orrery: each planet's place on its orbit is the real fraction of that unit */
+/* days-on-earth badge: the ring fills up toward the next birthday, the rocket laps once a minute */
 const O = document.getElementById("orrery");
-const P = [["y",96,"#fdf0c8",13],["mo",136,"#ffc49b",17],["d",176,"#a5e0d0",15],["h",216,"#9fd0f2",18],["mi",256,"#f6b3c4",14]];
-O.innerHTML = P.map(p => `<circle class="orb" cx="320" cy="320" r="${p[1]}"/>`).join("") + '<circle class="orb" cx="320" cy="320" r="298"/>' +
-  '<circle cx="320" cy="320" r="68" fill="#ffd98a"/><text x="320" y="326" font-size="46" data-age="total">0</text><text x="320" y="350" font-size="17">days on Earth</text>' +
-  P.map(p => `<g class="arm" id="a-${p[0]}" style="transform-origin:320px 320px"><circle cx="320" cy="${320 - p[1]}" r="${p[3]}" fill="${p[2]}"/>${p[0] === "d" ? `<ellipse cx="320" cy="${320 - p[1]}" rx="25" ry="6" fill="none" stroke="#fdf0c8" stroke-width="3" transform="rotate(-20 320 ${320 - p[1]})"/>` : `<circle cx="${320 - p[3] * .3}" cy="${320 - p[1] - p[3] * .3}" r="${p[3] * .28}" fill="#fff" opacity=".65"/>`}</g>`).join("") +
-  `<g class="arm" id="a-s" style="transform-origin:320px 320px"><g transform="translate(320 22) rotate(90)"><path d="M-9 14 0 38 9 14z" fill="#ffd98a"/><path d="m-11 2-11 16 11-3zM11 2l11 16-11-3z" fill="#9fd0f2"/><path d="M0-30c14 12 16 28 11 46h-22C-16-2-14-18 0-30z" fill="#ff9d84"/><circle cy="-5" r="6" fill="#fdf0c8"/></g></g>`;
-const put = (id, turns) => document.getElementById("a-" + id).style.transform = `rotate(${turns * 360}deg)`;
-App.onTick(a => { const mi = a.h * 60 + a.mi, day = mi / 1440;
-  put("s", mi + a.s / 60); put("mi", a.h + (a.mi + a.s / 60) / 60); put("h", day);
-  put("d", (a.d + day) / a.monthLen); put("mo", (a.mo + a.d / a.monthLen) / 12); put("y", 1 - a.toGo / 365); });
+O.innerHTML = '<circle class="orb" cx="150" cy="150" r="134"/>' +
+  '<circle cx="150" cy="150" r="108" fill="none" stroke="#fdf0c8" stroke-opacity=".18" stroke-width="10"/>' +
+  '<circle id="ring" cx="150" cy="150" r="108" fill="none" stroke="#ff9d84" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 150 150)"/>' +
+  '<circle cx="150" cy="150" r="90" fill="#ffd98a"/><text x="150" y="158" font-size="62" data-age="total">0</text><text x="150" y="188" font-size="19">days on Earth</text>' +
+  '<g class="arm" id="rocket" style="transform-origin:150px 150px"><g transform="translate(150 16) rotate(90) scale(.62)"><path d="M-9 14 0 38 9 14z" fill="#ffd98a"/><path d="m-11 2-11 16 11-3zM11 2l11 16-11-3z" fill="#9fd0f2"/><path d="M0-30c14 12 16 28 11 46h-22C-16-2-14-18 0-30z" fill="#ff9d84"/><circle cy="-5" r="6" fill="#fdf0c8"/></g></g>';
+App.onTick(a => {
+  document.getElementById("rocket").style.transform = `rotate(${(a.h * 60 + a.mi + a.s / 60) * 360}deg)`;
+  document.getElementById("ring").setAttribute("stroke-dasharray", `${Math.max(0, 100 - a.toGo / 3.65)} 100`);
+});
 
 /* uncropped photos in columns, joined up like a constellation */
 const sky = document.getElementById("sky"), mq = matchMedia("(max-width:760px)");
