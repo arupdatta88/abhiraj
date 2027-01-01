@@ -1,0 +1,7 @@
+# not part of the website
+.git
+.assetsignore
+.wrangler
+.dev.vars*
+node_modules
+wrangler.jsonc
